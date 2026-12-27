@@ -1,5 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import CartoonAvatar from "./CartoonAvatar.jsx";
 import ContentCard from "./ContentCard.jsx";
 import Icon from "./Icon.jsx";
@@ -1513,6 +1514,7 @@ export default function App() {
       <PageCurtain />
       <CurrentPage />
       <SiteNav />
+      <Analytics />
     </>
   );
 }
