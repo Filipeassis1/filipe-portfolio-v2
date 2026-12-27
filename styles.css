@@ -5,14 +5,14 @@
   --text-quiet: #6b6b6b;
   --ink-strong: #171717;
   --type-h1: clamp(32px, 4vw, 40px);
-  --type-h2: clamp(26px, 3vw, 32px);
+  --type-h2: clamp(28px, 3vw, 40px);
   --type-h3: 22px;
   --type-body-case: 18px;
   --type-body: 16px;
   --type-small: 14px;
   --type-meta: 13px;
   --measure: 720px;
-  --section-space: 96px;
+  --section-space: clamp(112px, 11vw, 160px);
   --radius-media: 12px;
   --ease-out-strong: cubic-bezier(.23, 1, .32, 1);
   --ease-in-out-strong: cubic-bezier(.77, 0, .175, 1);
@@ -21,7 +21,7 @@
 @media (max-width: 640px) {
   :root {
     --type-body-case: 16px;
-    --section-space: 64px;
+    --section-space: 88px;
   }
 }
 

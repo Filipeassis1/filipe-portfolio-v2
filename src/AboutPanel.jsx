@@ -1,5 +1,7 @@
+import SkillsList from "./SkillsList.jsx";
+
 const intro = [
-  "Sou UX/UI Designer em Belo Horizonte. Transformo regras de negócio em fluxos, protótipos e interfaces, trabalhando junto com produto e engenharia.",
+  "Trabalho em Belo Horizonte, lado a lado com produto e engenharia. Entendo a regra antes de desenhar a tela.",
   "Comecei perto do código, criando sites e landing pages. Por isso desenho pensando em como a tela será construída, com tokens, componentes e documentação.",
   "Uso IA para acelerar pesquisa, prototipação e desenvolvimento. As prioridades e decisões de design continuam comigo."
 ];
@@ -63,13 +65,6 @@ const education = [
   }
 ];
 
-const skills = [
-  ["Design", "UX/UI, design systems, prototipação, fluxos de usuário, handoff, design responsivo"],
-  ["Ferramentas", "Figma, FigJam, Storybook, Notion, ClickUp, PostHog, Clarity, Google Analytics"],
-  ["Front-end", "HTML, CSS, SCSS, JavaScript, Vue, Git, WordPress"],
-  ["IA", "Claude, Codex, ChatGPT, Gemini, Cursor"]
-];
-
 function Logo({ icon, iconClass = "" }) {
   // Keeps the text column aligned when an entry has no logo asset.
   if (!icon) return <span className="about-entry__spacer" aria-hidden="true" />;
@@ -84,13 +79,17 @@ export default function AboutPanel() {
   return (
     <div className="about-panel">
       <div className="about-panel__intro">
-        {intro.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+        <p className="about-panel__statement">{intro[0]}</p>
+        <div>
+          {intro.slice(1).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </div>
 
       <section className="about-block" aria-labelledby="about-experience">
         <h2 id="about-experience" className="home-panel__heading">Experiência</h2>
+        <div className="about-block__list">
         {experiences.map((item) => (
           <article className="about-entry" key={item.title}>
             <Logo icon={item.icon} iconClass={item.iconClass} />
@@ -105,10 +104,12 @@ export default function AboutPanel() {
             </div>
           </article>
         ))}
+        </div>
       </section>
 
       <section className="about-block" aria-labelledby="about-education">
         <h2 id="about-education" className="home-panel__heading">Formação e cursos</h2>
+        <div className="about-block__list">
         {education.map((item) => (
           <article className="about-entry about-entry--compact" key={item.title}>
             <Logo icon={item.icon} iconClass={item.iconClass} />
@@ -118,18 +119,12 @@ export default function AboutPanel() {
             </div>
           </article>
         ))}
+        </div>
       </section>
 
       <section className="about-block" aria-labelledby="about-skills">
         <h2 id="about-skills" className="home-panel__heading">Habilidades</h2>
-        <dl className="about-skills">
-          {skills.map(([term, detail]) => (
-            <div key={term}>
-              <dt>{term}</dt>
-              <dd>{detail}</dd>
-            </div>
-          ))}
-        </dl>
+        <SkillsList />
       </section>
     </div>
   );

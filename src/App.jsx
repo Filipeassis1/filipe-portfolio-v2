@@ -2,15 +2,14 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useEffect, useRef, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import CartoonAvatar from "./CartoonAvatar.jsx";
-import ContentCard from "./ContentCard.jsx";
+import HomeHero from "./HomeHero.jsx";
 import Icon from "./Icon.jsx";
 import SiteNav from "./SiteNav.jsx";
 import PlaygroundMarquee from "./PlaygroundMarquee.jsx";
 import PageCurtain from "./PageCurtain.jsx";
 import LanaV2Page from "./LanaV2Page.jsx";
 import HubtimeV2Page from "./HubtimeV2Page.jsx";
-import { RevealGroup, RevealItem, useRevealScope } from "./Reveal.jsx";
-import CopyEmailButton from "./CopyEmailButton.jsx";
+import { RevealItem, useRevealScope } from "./Reveal.jsx";
 import FeaturedProject from "./FeaturedProject.jsx";
 import AboutPanel from "./AboutPanel.jsx";
 import { CaseCover, CaseFigure, CaseHead, CaseMeta, CaseNotes, CaseOpening, CaseSummary } from "./CaseLayout.jsx";
@@ -90,6 +89,13 @@ function Shell({ pageClass, children }) {
     document.body.className = pageClass;
   }, [pageClass]);
 
+  // The page renders after load, so the browser cannot reach a linked case section by itself.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const target = id && document.getElementById(id);
+    if (target && target.closest(".case-content")) target.closest("section").scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return children;
 }
 
@@ -118,19 +124,23 @@ const featuredProjects = [
 const otherProjects = [
   {
     title: "Naura Couto",
-    metadata: "Landing Page · UI Design · IA · Estratégia",
-    description:
-      "Identidade e duas páginas de venda para uma academia de corte de cabelo, do Figma à publicação.",
+    description: "Identidade e duas páginas de venda para uma academia de corte de cabelo, do Figma à publicação.",
+    tags: ["Landing Page", "UI Design", "IA", "Estratégia"],
     href: "/projects/naura-couto.html",
-    icon: "/assets/content-card/naura-couto.svg"
+    cover: "/assets/naura-couto-case/page-mockups.webp",
+    width: 1282,
+    height: 962,
+    coverAlt: "Páginas de venda da Naura Couto em telas de celular"
   },
   {
     title: "Elev Visual",
-    metadata: "Landing Page · UI Design · IA",
     description: "Site de uma empresa de marca e presença visual. Projeto solo, da arquitetura ao código.",
+    tags: ["Landing Page", "UI Design", "IA"],
     href: "/projects/elev-visual.html",
-    icon: "/assets/content-card/elev.svg",
-    iconClass: "simple-project__icon--elev-mark"
+    cover: "/assets/elev-visual-case/hero.webp",
+    width: 2048,
+    height: 1536,
+    coverAlt: "Site da Elev Visual apresentado em mockup"
   }
 ];
 
@@ -140,11 +150,22 @@ const homeTabs = [
 ];
 
 
+function PanelHead({ id, title, children }) {
+  return (
+    <header className="home-panel__head">
+      <h2 id={id} className="home-panel__heading">{title}</h2>
+      <p>{children}</p>
+    </header>
+  );
+}
+
 function ProjectsPanel() {
   return (
     <>
       <section aria-labelledby="home-featured-title" className="home-panel__group">
-        <h2 id="home-featured-title" className="home-panel__heading">Projetos principais</h2>
+        <PanelHead id="home-featured-title" title="Projetos principais">
+          Dois produtos com regras próprias, da pesquisa ao design system.
+        </PanelHead>
         <div className="home-featured-list">
           {featuredProjects.map((project, index) => (
             <FeaturedProject {...project} first={index === 0} key={project.href} />
@@ -153,12 +174,20 @@ function ProjectsPanel() {
       </section>
 
       <section aria-labelledby="home-other-title" className="home-panel__group">
-        <h2 id="home-other-title" className="home-panel__heading">Outros projetos</h2>
+        <PanelHead id="home-other-title" title="Outros projetos">
+          Sites e páginas de venda que levei do Figma à publicação.
+        </PanelHead>
         <div className="home-project-list">
           {otherProjects.map((project) => (
-            <ContentCard {...project} plain key={project.href} />
+            <FeaturedProject {...project} compact key={project.href} />
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="home-screens-title" className="home-panel__group">
+        <PanelHead id="home-screens-title" title="Mais telas">
+          Recortes de outras interfaces que desenhei.
+        </PanelHead>
         <PlaygroundMarquee />
       </section>
     </>
@@ -206,68 +235,37 @@ function HomePage() {
     <Shell pageClass="simple-home-page">
       <main className="simple-home home-page" aria-labelledby="home-title">
         <div className="simple-home__shell home-column">
-          <RevealGroup>
-            <section className="home-intro" aria-label="Apresentação">
-              <RevealItem className="home-intro__masthead">
-                <CartoonAvatar />
-                <img
-                  className="simple-team-mark"
-                  src="/assets/figma-simple-home/cruzeiro.svg"
-                  alt="Cruzeiro Esporte Clube"
-                  width="40"
-                  height="40"
-                />
-              </RevealItem>
+          <HomeHero />
 
-              <RevealItem className="home-intro__copy">
-                <p className="simple-eyebrow">
-                  Olá, eu sou <span className="wave-emoji" aria-hidden="true">👋</span>
-                </p>
-                <h1 id="home-title">Filipe Assis</h1>
-                <p className="home-lede">
-                  UX/UI Designer de produtos B2B e SaaS. Do requisito ao design system, com um pé no código.
-                </p>
-              </RevealItem>
-
-              <RevealItem className="home-actions" aria-label="Ações principais">
-                <a className="home-button home-button--ghost" href="/filipe-assis-curriculo.pdf" target="_blank" rel="noopener noreferrer">
-                  <span>Currículo</span>
-                  <Icon name="file-text" size={20} className="home-button__icon" />
-                </a>
-                <CopyEmailButton className="home-button home-button--primary" />
-              </RevealItem>
-            </section>
-
-            <RevealItem className="home-tabs" role="tablist" aria-label="Seções do portfólio">
-              {homeTabs.map((tab) => {
-                const selected = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    id={`tab-${tab.id}`}
-                    aria-selected={selected}
-                    aria-controls={`panel-${tab.id}`}
-                    tabIndex={selected ? 0 : -1}
-                    className={`home-tabs__tab${selected ? " is-active" : ""}`}
-                    onClick={() => selectTab(tab.id)}
-                    onKeyDown={handleTabKeyDown}
-                  >
-                    {tab.label}
-                    {selected && (
-                      <motion.span
-                        layoutId="home-tab-underline"
-                        className="home-tabs__underline"
-                        aria-hidden="true"
-                        transition={keyboardNav || reducedMotion ? { duration: 0 } : { duration: 0.25, ease: [0.77, 0, 0.175, 1] }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </RevealItem>
-          </RevealGroup>
+          <div className="home-tabs" role="tablist" aria-label="Seções do portfólio">
+            {homeTabs.map((tab) => {
+              const selected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  id={`tab-${tab.id}`}
+                  aria-selected={selected}
+                  aria-controls={`panel-${tab.id}`}
+                  tabIndex={selected ? 0 : -1}
+                  className={`home-tabs__tab${selected ? " is-active" : ""}`}
+                  onClick={() => selectTab(tab.id)}
+                  onKeyDown={handleTabKeyDown}
+                >
+                  {tab.label}
+                  {selected && (
+                    <motion.span
+                      layoutId="home-tab-underline"
+                      className="home-tabs__underline"
+                      aria-hidden="true"
+                      transition={keyboardNav || reducedMotion ? { duration: 0 } : { duration: 0.25, ease: [0.77, 0, 0.175, 1] }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
           {/* Only the panel remounts on tab change; the header and intro stay mounted. */}
           <section

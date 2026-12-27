@@ -236,3 +236,7 @@ body .case-page .case-shell { display: flex; flex-direction: column; gap: clamp(
 .next-case__arrow { vertical-align: -3px; }
 .step-viewer__nav button { display: grid; place-items: center; padding: 0; }
 .demo-video__toggle { padding: 0; }
+
+/* Long section titles share their words between lines; linked sections stop below the floating menu. */
+.case-page .case-head h2 { text-wrap: balance; letter-spacing: -.015em; }
+.case-page .case-content > section { scroll-margin-top: 96px; }

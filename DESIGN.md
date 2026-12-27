@@ -22,7 +22,10 @@ Objetivo: destacar Lana e HubTime, criar a seção Sobre, padronizar a escala vi
 Nenhum texto HTML visível abaixo de 13px. Nenhum texto `#777`, `#8590a2`, `#a3a3a3` ou `#737373` nas páginas ativas.
 
 ## 2. Home
-Coluna de 720px. Ordem: apresentação, links, abas, painel, rodapé.
+Largura de 1200px, igual aos cases. Ordem: hero, abas, painel, rodapé.
+- Hero: título de até 46px, preto na ideia principal e cinza no complemento, com o avatar e o símbolo azul de componente dentro da frase. Sem telas de projeto no título.
+- Outros projetos usam capa, em duas colunas.
+- Sobre: título à esquerda (5/12) e conteúdo à direita (7/12).
 - Frase: "UX/UI Designer de produtos B2B e SaaS. Do requisito ao design system, com um pé no código." (16px)
 - Botões: "Currículo" (`/filipe-assis-curriculo.pdf`, nova aba; o arquivo é fornecido à parte) e "Copiar e-mail" / "E-mail copiado!". Se o clipboard falhar, abrir `mailto:`.
 - Local: "Belo Horizonte, MG". Redes: LinkedIn, Instagram, X.
@@ -127,3 +130,5 @@ Substitui a coluna de 720px de Naura e Elev descrita acima.
 - `StepViewer` repete o stepper segmentado do produto (azul-marinho feito, dourado atual). `DemoVideo` é o player único dos cases, com botão de pausa.
 - Telas capturadas do protótipo em 2x, com dados fictícios. O QR code fica desfocado porque abre o protótipo. O termo do cliente não entra, porque cita o nome da empresa.
 - Ícones: só Phosphor regular, via `Icon.jsx`, a mesma família do HubTime. Sem caracteres como seta nem SVG avulso.
+- Habilidades (`SkillsList.jsx`): conceitos abrem um popup com o projeto; marcas mostram o logo ao lado do nome. Só vira link o que aparece no case de destino.
+- Hierarquia: seção até 40px, título de projeto 22px. Espaço entre seções de 112 a 160px, 88px no celular.
