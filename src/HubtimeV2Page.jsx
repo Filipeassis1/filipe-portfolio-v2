@@ -191,7 +191,7 @@ export default function HubtimeV2Page({ header }) {
               items={[
                 ["Papel", "UX/UI Designer"],
                 ["Time", "Idealizadores, PM e devs"],
-                ["Período", "Desde setembro de 2026"],
+                ["Período", "Desde julho de 2026"],
                 ["Frentes", "Fluxos, UI e design system"]
               ]}
             />
@@ -199,7 +199,7 @@ export default function HubtimeV2Page({ header }) {
               items={[
                 ["Problema", "Uma ordem de serviço tem muitos status, perfis e exceções para caber em uma tela só."],
                 ["O que fiz", "Fluxos com o time, interface dos módulos e um design system que vai do Figma ao Storybook."],
-                ["Onde está", "Em desenvolvimento desde setembro de 2026."]
+                ["Onde está", "Em desenvolvimento desde julho de 2026."]
               ]}
             />
           </CaseOpening>
