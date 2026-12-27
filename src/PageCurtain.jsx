@@ -4,11 +4,13 @@ import { animate, stagger } from "framer-motion";
 const TRANSITION_KEY = "page-transition";
 const INTRO_KEY = "intro-played";
 const WIPE = { duration: 0.8, ease: [0.87, 0, 0.13, 1] };
+const INTRO_WIPE = { ...WIPE, duration: 0.5 };
 const EXIT = { duration: 0.6, ease: [0.87, 0, 0.13, 1] };
-const LINE_IN = { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: stagger(0.08) };
-const LINE_OUT = { duration: 0.45, ease: [0.7, 0, 0.84, 0], delay: stagger(0.05) };
-const HOLD_MS = 700;
-const INTRO_MS = 2800;
+const LINE_IN = { duration: 0.45, ease: [0.16, 1, 0.3, 1], delay: stagger(0.08) };
+const LINE_OUT = { duration: 0.25, ease: [0.7, 0, 0.84, 0], delay: stagger(0.05) };
+// The greeting stays short: the whole intro ends about two seconds after the page opens.
+const HOLD_MS = 200;
+const INTRO_MS = 1530;
 // Reveals may start slightly before the wipe ends: the top of the page is uncovered last.
 const REVEAL_LEAD_MS = 250;
 
@@ -57,7 +59,7 @@ export default function PageCurtain() {
       } else {
         uncoveredAt = performance.now() + WIPE.duration * 1000 - REVEAL_LEAD_MS;
       }
-      await animate(curtain, { y: ["0%", "-100%"] }, WIPE);
+      await animate(curtain, { y: ["0%", "-100%"] }, mode === "intro" ? INTRO_WIPE : WIPE);
       curtain.style.transform = "translateY(100%)";
       busy = false;
     };
