@@ -166,12 +166,6 @@ export default function HubtimeV2Page({ header }) {
             </div>
 
             <div className="hubtime-v2__evidence">
-              <Showcase
-                src="process-evidence.png"
-                alt="Documento de requisitos funcionais do HubTime e registro de uma reunião de alinhamento"
-                width={1216}
-                height={400}
-              />
               <p>
                 Os fluxos e as actions foram desenhados a partir das primeiras calls com os stakeholders e de um documento de requisitos funcionais que cobria tanto a plataforma administrador quanto a do cliente.
               </p>
