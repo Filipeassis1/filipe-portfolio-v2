@@ -1,3 +1,30 @@
+/* Portfólio v2 tokens (DESIGN.md, seção 1). */
+:root {
+  --accent-blue: #2f529e;
+  --text-body: #525252;
+  --text-quiet: #6b6b6b;
+  --ink-strong: #171717;
+  --type-h1: clamp(32px, 4vw, 40px);
+  --type-h2: clamp(26px, 3vw, 32px);
+  --type-h3: 22px;
+  --type-body-case: 18px;
+  --type-body: 16px;
+  --type-small: 14px;
+  --type-meta: 13px;
+  --measure: 720px;
+  --section-space: 96px;
+  --radius-media: 12px;
+  --ease-out-strong: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out-strong: cubic-bezier(.77, 0, .175, 1);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --type-body-case: 16px;
+    --section-space: 64px;
+  }
+}
+
 :root {
   --transparent: #0000;
   --color-neutral-000: #ffffff;
@@ -608,8 +635,8 @@ html[data-curtain]::before {
 /* Figma 481:13272: 2228px strip, full-bleed to the viewport edge, height 364px. */
 .playground-marquee {
   --marquee-gap: var(--space-md);
-  --marquee-cycle: 2244px;
-  --marquee-duration: 62.62s;
+  --marquee-cycle: 1196px;
+  --marquee-duration: 33.38s;
   --marquee-fade: clamp(32px, 8vw, 180px);
   width: 100cqw;
   margin-inline-start: calc((100% - 100cqw) / 2);
@@ -638,7 +665,7 @@ html[data-curtain]::before {
 .playground-marquee__track {
   display: flex;
   width: max-content;
-  margin-inline-start: min(0px, calc(100cqw / 2 - 1134px));
+  margin-inline-start: min(0px, calc(100cqw / 2 - 610px));
   animation: playground-marquee-scroll var(--marquee-duration) linear infinite;
 }
 
@@ -653,7 +680,6 @@ html[data-curtain]::before {
 .playground-marquee__group img {
   flex: none;
   max-width: none;
-  object-fit: fill;
 }
 
 @keyframes playground-marquee-scroll {

@@ -2,93 +2,25 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useEffect, useRef, useState } from "react";
 import CartoonAvatar from "./CartoonAvatar.jsx";
 import ContentCard from "./ContentCard.jsx";
+import Icon from "./Icon.jsx";
+import SiteNav from "./SiteNav.jsx";
 import PlaygroundMarquee from "./PlaygroundMarquee.jsx";
 import PageCurtain from "./PageCurtain.jsx";
 import LanaV2Page from "./LanaV2Page.jsx";
 import HubtimeV2Page from "./HubtimeV2Page.jsx";
 import { RevealGroup, RevealItem, useRevealScope } from "./Reveal.jsx";
+import CopyEmailButton from "./CopyEmailButton.jsx";
+import FeaturedProject from "./FeaturedProject.jsx";
+import AboutPanel from "./AboutPanel.jsx";
+import { CaseCover, CaseFigure, CaseHead, CaseMeta, CaseNotes, CaseOpening, CaseSummary } from "./CaseLayout.jsx";
+import CaseFooter from "./CaseFooter.jsx";
+import ReadingProgress from "./ReadingProgress.jsx";
+import "./redesign.css";
 
-const caseRevealSelector = ".elev-case__hero > *, .elev-case__shell > :not(.case-header, .elev-case__hero)";
+// The cover (hero figure) stays static; the rest of the case reveals on scroll.
+const fullCaseRevealSelector = ".case-content > section:not(.case-opening) figure:not(.naura-case__media), .next-case__cover";
+const caseRevealSelector = ".elev-case__hero > :not(.elev-case__cover, .naura-case__cover), .elev-case__shell > :not(.case-header, .elev-case__hero)";
 
-const mainProjects = [
-  {
-    title: "Lana Automotiva",
-    metadata: "Design System · UI Design · Pesquisa · IA",
-    description:
-      "Um website construído a partir de pesquisa, UX e estratégia de conteúdo, conectando experiência, SEO e conversão para ampliar a presença digital da Lana.",
-    href: "/projects/lana.html",
-    icon: "/assets/content-card/lana.svg",
-    iconClass: "simple-project__icon--lana",
-    width: 16,
-    height: 16
-  },
-  {
-    title: "HubTime",
-    metadata: "Design System · UI Design · Alinhamentos com Stakeholders · IA",
-    description:
-      "Participação ativa na construção de uma plataforma de gestão, desde reuniões com idealizadores e PM, levantamento de requisitos e definição de fluxos até a criação das interfaces e estruturação do Design System",
-    href: "/projects/hubtime.html",
-    icon: "/assets/content-card/hubtime.png",
-    width: 24,
-    height: 24
-  }
-];
-
-const playgroundProjects = [
-  {
-    title: "Naura Couto",
-    metadata: "Landing Page · UI Design · IA · Estratégia",
-    description:
-      "Design, desenvolvimento e estratégia de tráfego conectados para transformar páginas em canais de aquisição e crescimento.",
-    href: "/projects/naura-couto.html",
-    icon: "/assets/content-card/naura-couto.svg",
-    width: 24,
-    height: 24
-  },
-  {
-    title: "Elev Visual",
-    metadata: "Landing Page · UI Design · IA",
-    description: "Do figma ao código, criação de assets até a implementação do website com IA",
-    href: "/projects/elev-visual.html",
-    icon: "/assets/content-card/elev.svg",
-    iconClass: "simple-project__icon--elev-mark"
-  }
-];
-
-const experiences = [
-  {
-    title: "UX/UI Designer @ Gabuldev",
-    metadata: "Jun 2026 - Atual",
-    description:
-      "Software house. Atuo em múltiplos projetos de clientes, conectando requisitos, pesquisa e criação de interfaces com PMs, idealizadores e desenvolvedores.",
-    icon: "/assets/content-card/gabuldev.svg",
-    iconClass: "simple-experience__icon--gabuldev"
-  },
-  {
-    title: "Desenvolvedor Web @ Devsi Tecnologia",
-    metadata: "Jan 2025 - Set 2025",
-    description:
-      "Minas Gerais, Brasil. Criei e evolui interfaces para websites institucionais e landing pages em WordPress, Elementor, HTML e CSS.",
-    icon: "/assets/content-card/devsi.svg",
-    iconClass: "simple-experience__icon--devsi"
-  },
-  {
-    title: "Suporte Técnico (Helpdesk) @ Devsi Tecnologia",
-    metadata: "Jun 2023 - Jul 2025",
-    description:
-      "Itabira, MG. Atuei no suporte técnico e infraestrutura de TI, traduzindo problemas complexos em soluções claras para usuários não técnicos.",
-    icon: "/assets/content-card/devsi.svg",
-    iconClass: "simple-experience__icon--devsi"
-  },
-  {
-    title: "Designer de Interfaces @ Nektahub",
-    metadata: "Jan 2026 - Ago 2026",
-    description:
-      "Agência de marketing digital. Desenvolvi páginas de venda, artes e fluxos para experts digitais com foco em jornada, identidade e conversão.",
-    icon: "/assets/content-card/nekta.svg",
-    iconClass: "simple-experience__icon--nektahub"
-  }
-];
 
 const screenColumns = [
   [
@@ -160,205 +92,203 @@ function Shell({ pageClass, children }) {
   return children;
 }
 
-function MetaBar() {
-  return (
-    <RevealItem className="simple-meta-bar" aria-label="Localização e redes sociais">
-      <p>
-        Belo Horizonte , Minas Gerais <span>/</span> Brasil
-      </p>
-      <nav aria-label="Redes sociais">
-        <a href="https://x.com/0x1flp" target="_blank" rel="noopener noreferrer">X</a>
-        <span>/</span>
-        <a href="https://www.linkedin.com/in/filipe-assis-2040741a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span>/</span>
-        <a href="https://www.instagram.com/filipeassis1_/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      </nav>
-    </RevealItem>
-  );
-}
 
-function ProjectCard({ project }) {
-  return <ContentCard {...project} metadata={project.metadata || project.badge} />;
-}
-
-const education = [
+const featuredProjects = [
   {
-    title: "UI Design e Product Design @ Design Boost",
-    description: "Formação voltada para processo de produto, UI Design, experiência do usuário, design systems, estratégia e construção de portfólio.",
-    metadata: "Em andamento · 2026",
-    icon: "/assets/content-card/boost.svg"
+    title: "Lana Automotiva",
+    description:
+      "34% das sessões já vinham da busca, sem nenhum trabalho de SEO. Usei esse dado para redesenhar o site como canal de aquisição local.",
+    tags: ["Pesquisa", "UX/UI", "Design System", "SEO"],
+    href: "/projects/lana.html",
+    cover: "/assets/lana-v2/cover-process.webp",
+    coverAlt: "Redesign da Lana Automotiva, com a página inicial em um monitor sobre fundo azul"
   },
   {
-    title: "User Experience @ FIAP",
-    description: "Estudos sobre fundamentos de UX, comportamento dos usuários, pesquisa, arquitetura da informação e criação de experiências digitais.",
-    metadata: "Curso livre · 2023",
-    icon: "/assets/content-card/fiap.svg"
-  },
-  {
-    title: "Análise e Desenvolvimento de Sistemas @ UNINTER",
-    description: "Formação em tecnologia com estudos em desenvolvimento de software, interfaces, banco de dados, lógica de programação e arquitetura de sistemas.",
-    metadata: "2023–2025 · Em curso (em pausa)",
-    icon: "/assets/content-card/uninter.png"
+    title: "HubTime",
+    description:
+      "Sistema que acompanha ordens de serviço de relógios. Regras, prazos e perfis de acesso viraram telas e um design system no Storybook.",
+    tags: ["Fluxos", "UX/UI", "Design System"],
+    href: "/projects/hubtime.html",
+    cover: "/assets/hubtime-v2/hero-overview.webp",
+    coverAlt: "Dashboard operacional do HubTime sobre uma composição azul com a marca do produto"
   }
 ];
 
-const RESUME_URL = "https://drive.google.com/file/d/1adx8Va011QATMOkfb6hxFY7n1dw8V9de/view?usp=sharing";
-const CONTACT_EMAIL = "filipeassisr@gmail.com";
+const otherProjects = [
+  {
+    title: "Naura Couto",
+    metadata: "Landing Page · UI Design · IA · Estratégia",
+    description:
+      "Identidade e duas páginas de venda para uma academia de corte de cabelo, do Figma à publicação.",
+    href: "/projects/naura-couto.html",
+    icon: "/assets/content-card/naura-couto.svg"
+  },
+  {
+    title: "Elev Visual",
+    metadata: "Landing Page · UI Design · IA",
+    description: "Site de uma empresa de marca e presença visual. Projeto solo, da arquitetura ao código.",
+    href: "/projects/elev-visual.html",
+    icon: "/assets/content-card/elev.svg",
+    iconClass: "simple-project__icon--elev-mark"
+  }
+];
+
+const homeTabs = [
+  { id: "projetos", label: "Projetos" },
+  { id: "sobre", label: "Sobre" }
+];
+
+
+function ProjectsPanel() {
+  return (
+    <>
+      <section aria-labelledby="home-featured-title" className="home-panel__group">
+        <h2 id="home-featured-title" className="home-panel__heading">Projetos principais</h2>
+        <div className="home-featured-list">
+          {featuredProjects.map((project, index) => (
+            <FeaturedProject {...project} first={index === 0} key={project.href} />
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="home-other-title" className="home-panel__group">
+        <h2 id="home-other-title" className="home-panel__heading">Outros projetos</h2>
+        <div className="home-project-list">
+          {otherProjects.map((project) => (
+            <ContentCard {...project} plain key={project.href} />
+          ))}
+        </div>
+        <PlaygroundMarquee />
+      </section>
+    </>
+  );
+}
 
 function HomePage() {
-  const [activeTab, setActiveTab] = useState("projetos");
-  const [emailCopied, setEmailCopied] = useState(false);
+  const [activeTab, setActiveTab] = useState(() => (window.location.hash === "#sobre" ? "sobre" : "projetos"));
+  const [keyboardNav, setKeyboardNav] = useState(false);
+  const reducedMotion = useReducedMotion();
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setEmailCopied(true);
-      setTimeout(() => setEmailCopied(false), 2000);
-    } catch (error) {
-      // Clipboard API unavailable; nothing to fall back to here.
-    }
-  };
+  useEffect(() => {
+    // replaceState does not fire hashchange, so this only reacts to links that change the hash.
+    const onHashChange = () => {
+      setKeyboardNav(false);
+      setActiveTab(window.location.hash === "#sobre" ? "sobre" : "projetos");
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  function selectTab(id, fromKeyboard = false) {
+    setKeyboardNav(fromKeyboard);
+    setActiveTab(id);
+    const hash = id === "sobre" ? "#sobre" : "";
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${hash}`);
+  }
+
+  function handleTabKeyDown(event) {
+    const index = homeTabs.findIndex((tab) => tab.id === activeTab);
+    const targets = {
+      ArrowRight: (index + 1) % homeTabs.length,
+      ArrowLeft: (index - 1 + homeTabs.length) % homeTabs.length,
+      Home: 0,
+      End: homeTabs.length - 1
+    };
+    if (!(event.key in targets)) return;
+    event.preventDefault();
+    const next = homeTabs[targets[event.key]].id;
+    selectTab(next, true);
+    document.getElementById(`tab-${next}`)?.focus();
+  }
 
   return (
     <Shell pageClass="simple-home-page">
-      <main className={`simple-home ${activeTab === "projetos" ? "simple-home--projects" : ""}`} aria-labelledby="home-title">
-        <div className="simple-home__shell">
+      <main className="simple-home home-page" aria-labelledby="home-title">
+        <div className="simple-home__shell home-column">
           <RevealGroup>
-          <section className="simple-intro" aria-label="Apresentação">
-            <RevealItem className="simple-intro__masthead">
-              <CartoonAvatar />
-              <img
-                className="simple-team-mark"
-                src="/assets/figma-simple-home/cruzeiro.svg"
-                alt="Cruzeiro Esporte Clube"
-                width="40"
-                height="40"
-              />
+            <section className="home-intro" aria-label="Apresentação">
+              <RevealItem className="home-intro__masthead">
+                <CartoonAvatar />
+                <img
+                  className="simple-team-mark"
+                  src="/assets/figma-simple-home/cruzeiro.svg"
+                  alt="Cruzeiro Esporte Clube"
+                  width="40"
+                  height="40"
+                />
+              </RevealItem>
+
+              <RevealItem className="home-intro__copy">
+                <p className="simple-eyebrow">
+                  Olá, eu sou <span className="wave-emoji" aria-hidden="true">👋</span>
+                </p>
+                <h1 id="home-title">Filipe Assis</h1>
+                <p className="home-lede">
+                  UX/UI Designer de produtos B2B e SaaS. Do requisito ao design system, com um pé no código.
+                </p>
+              </RevealItem>
+
+              <RevealItem className="home-actions" aria-label="Ações principais">
+                <a className="home-button home-button--ghost" href="/filipe-assis-curriculo.pdf" target="_blank" rel="noopener noreferrer">
+                  <span>Currículo</span>
+                  <Icon name="file-text" size={20} className="home-button__icon" />
+                </a>
+                <CopyEmailButton className="home-button home-button--primary" />
+              </RevealItem>
+            </section>
+
+            <RevealItem className="home-tabs" role="tablist" aria-label="Seções do portfólio">
+              {homeTabs.map((tab) => {
+                const selected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    id={`tab-${tab.id}`}
+                    aria-selected={selected}
+                    aria-controls={`panel-${tab.id}`}
+                    tabIndex={selected ? 0 : -1}
+                    className={`home-tabs__tab${selected ? " is-active" : ""}`}
+                    onClick={() => selectTab(tab.id)}
+                    onKeyDown={handleTabKeyDown}
+                  >
+                    {tab.label}
+                    {selected && (
+                      <motion.span
+                        layoutId="home-tab-underline"
+                        className="home-tabs__underline"
+                        aria-hidden="true"
+                        transition={keyboardNav || reducedMotion ? { duration: 0 } : { duration: 0.25, ease: [0.77, 0, 0.175, 1] }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </RevealItem>
-
-            <RevealItem className="simple-intro__copy">
-              <p className="simple-eyebrow">
-                Olá, eu sou <span className="wave-emoji" aria-hidden="true">👋</span>
-              </p>
-              <h1 id="home-title">Filipe Assis</h1>
-              <p className="simple-lede">
-                Eu desenho interfaces focadas em clareza, usabilidade e conversão.
-              </p>
-            </RevealItem>
-
-            <RevealItem className="simple-actions" aria-label="Ações principais">
-              <a
-                className="simple-button simple-button--ghost"
-                href={RESUME_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Currículum</span>
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                  <path d="M5.75 2.75h5.1l3.4 3.4v11.1h-8.5a2 2 0 0 1-2-2V4.75a2 2 0 0 1 2-2Z" />
-                  <path d="M10.75 3v3.25h3.25" />
-                  <path d="M7 10.25h6" />
-                  <path d="M7 13.25h4.25" />
-                </svg>
-              </a>
-              <button type="button" className="simple-button simple-button--primary" onClick={handleCopyEmail}>
-                <span aria-live="polite">{emailCopied ? "E-mail copiado!" : "Entre em contato"}</span>
-                {emailCopied ? (
-                  <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                    <path d="M6.67 13.33H5a1.67 1.67 0 0 1-1.67-1.67V5a1.67 1.67 0 0 1 1.67-1.67h6.67a1.67 1.67 0 0 1 1.67 1.67v1.67m-5 10h6.67a1.67 1.67 0 0 0 1.67-1.67v-6.67a1.67 1.67 0 0 0-1.67-1.67h-6.67a1.67 1.67 0 0 0-1.67 1.67v6.67a1.67 1.67 0 0 0 1.67 1.67z" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                    <path d="M5.83 14.17 14.17 5.83" />
-                    <path d="M6.67 5.83h7.5v7.5" />
-                  </svg>
-                )}
-              </button>
-            </RevealItem>
-          </section>
-
-          <MetaBar />
-
-          <RevealItem as="hr" className="simple-divider" />
-
-          <RevealItem className="simple-tabs" role="tablist" aria-label="Seções do portfólio">
-            <button
-              type="button"
-              role="tab"
-              id="tab-projetos"
-              aria-controls="panel-projetos"
-              aria-selected={activeTab === "projetos"}
-              className={`simple-tabs__item ${activeTab === "projetos" ? "simple-tabs__item--active" : ""}`.trim()}
-              onClick={() => setActiveTab("projetos")}
-            >
-              Projetos
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-experiencia"
-              aria-controls="panel-experiencia"
-              aria-selected={activeTab === "experiencia"}
-              className={`simple-tabs__item ${activeTab === "experiencia" ? "simple-tabs__item--active" : ""}`.trim()}
-              onClick={() => setActiveTab("experiencia")}
-            >
-              Experiência
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-educacao"
-              aria-controls="panel-educacao"
-              aria-selected={activeTab === "educacao"}
-              className={`simple-tabs__item ${activeTab === "educacao" ? "simple-tabs__item--active" : ""}`.trim()}
-              onClick={() => setActiveTab("educacao")}
-            >
-              Educação
-            </button>
-          </RevealItem>
           </RevealGroup>
 
-          {activeTab === "projetos" ? (
-            <RevealGroup key="projetos">
-              <section
-                id="panel-projetos"
-                className="simple-section"
-                role="tabpanel"
-                aria-labelledby="tab-projetos"
-              >
-                <div className="simple-project-list">
-                  {mainProjects.map((project, projectIndex) => (
-                    <ProjectCard project={project} key={`${project.title}-${project.href}-${projectIndex}`} />
-                  ))}
-                </div>
+          {/* Only the panel remounts on tab change; the header and intro stay mounted. */}
+          <section
+            key={activeTab}
+            id={`panel-${activeTab}`}
+            className={`home-panel home-panel--${activeTab}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${activeTab}`}
+          >
+            {activeTab === "projetos" ? <ProjectsPanel /> : <AboutPanel />}
+          </section>
 
-                <RevealItem as="hr" className="simple-divider" />
-
-                <div className="simple-project-list">
-                  <RevealItem as="p" className="simple-project-group-label">Playground</RevealItem>
-                  {playgroundProjects.map((project, projectIndex) => (
-                    <ProjectCard project={project} key={`${project.title}-${project.href}-${projectIndex}`} />
-                  ))}
-                </div>
-                <PlaygroundMarquee />
-              </section>
-            </RevealGroup>
-          ) : (
-            <RevealGroup key={activeTab}>
-              <section
-                id={`panel-${activeTab}`}
-                className="simple-section simple-section--experience"
-                role="tabpanel"
-                aria-labelledby={`tab-${activeTab}`}
-              >
-                <div className="simple-project-list simple-experience-list">
-                  {(activeTab === "experiencia" ? experiences : education).map((item) => (
-                    <ContentCard {...item} key={item.title} />
-                  ))}
-                </div>
-              </section>
-            </RevealGroup>
-          )}
+          <RevealItem as="footer" className="home-footer">
+            <p>Belo Horizonte, MG</p>
+            <nav aria-label="Redes sociais">
+              <a href="https://www.linkedin.com/in/filipe-assis-2040741a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <span aria-hidden="true">/</span>
+              <a href="https://www.instagram.com/filipeassis1_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <span aria-hidden="true">/</span>
+              <a href="https://x.com/0x1flp" target="_blank" rel="noopener noreferrer">X</a>
+            </nav>
+          </RevealItem>
         </div>
       </main>
     </Shell>
@@ -381,7 +311,7 @@ const nauraScreenColumns = [
 function ScreenColumn({ direction, images, y }) {
   return (
     <motion.div
-      className={`elev-scroll-showcase__column elev-scroll-showcase__column--${direction}`}
+      className={`elev-scroll-showcase__column ${direction.split(" ").map((d) => `elev-scroll-showcase__column--${d}`).join(" ")}`}
       style={{ y }}
     >
       {images.map((src, imageIndex) => (
@@ -411,9 +341,11 @@ function ElevScreensShowcase({ columns = screenColumns, label = "Telas mobile do
   return (
     <figure ref={ref} className="elev-scroll-showcase" aria-label={label}>
       <div className="elev-scroll-showcase__stage">
+        <ScreenColumn images={columns[2]} direction="down wide" y={prefersReducedMotion ? 0 : secondColumnY} />
         <ScreenColumn images={columns[0]} direction="up" y={prefersReducedMotion ? 0 : firstColumnY} />
         <ScreenColumn images={columns[1]} direction="down" y={prefersReducedMotion ? 0 : secondColumnY} />
         <ScreenColumn images={columns[2]} direction="up" y={prefersReducedMotion ? 0 : thirdColumnY} />
+        <ScreenColumn images={columns[1]} direction="down wide" y={prefersReducedMotion ? 0 : secondColumnY} />
       </div>
     </figure>
   );
@@ -436,16 +368,16 @@ function ProjectLpFrame() {
 function CaseHeader({ current }) {
   return (
     <header className="case-header">
-      <a className="case-header__brand" href="/" aria-label="Voltar para o início">
+      <a className="case-header__brand" href="/" aria-label="Filipe Assis, voltar para o início">
         <CartoonAvatar className="case-header__avatar" />
         <span className="case-header__name">Filipe Assis</span>
       </a>
       <nav className="case-header__breadcrumbs" aria-label="Breadcrumb">
         <a className="case-header__crumb" href="/">
-          <img src="/assets/case-header/icon-home.svg" alt="" width="16" height="16" />
+          <Icon name="house" />
           Home
         </a>
-        <img className="case-header__separator" src="/assets/case-header/icon-separator.svg" alt="" width="12" height="12" />
+        <Icon name="caret-right" size={12} className="case-header__separator" />
         <span className="case-header__crumb case-header__crumb--current" aria-current="page">
           {current}
         </span>
@@ -883,90 +815,104 @@ function LanaPage() {
 }
 
 function ElevVisualPage() {
-  const reveal = useRevealScope(caseRevealSelector);
+  const reveal = useRevealScope(fullCaseRevealSelector);
 
   return (
     <Shell pageClass="elev-case-page">
-      <main className="elev-case" aria-labelledby="case-title">
-        <article className="elev-case__shell" ref={reveal}>
+      <main className="case-page" aria-labelledby="case-title">
+        <ReadingProgress />
+        <article className="case-shell" ref={reveal}>
           <CaseHeader current="Elev Visual" />
-
-          <header className="elev-case__hero">
-            <h1 id="case-title">ELEV VISUAL</h1>
-            <figure className="elev-case__cover">
-              <img
-                src="/assets/elev-visual-case/hero.png"
+          <div className="case-content">
+            <CaseOpening
+              id="case-title"
+              title="O site de quem cuida da presença de outras marcas."
+              lead="A Elev organiza marcas e cuida da presença física e digital de empresas. Fiz o site dela de ponta a ponta: arquitetura, textos, componentes e publicação."
+            >
+              <CaseCover
+                src="/assets/elev-visual-case/hero.webp"
                 alt="Mockup do website da Elev Visual em um monitor sobre formas geométricas azul e laranja"
-                width="656"
-                height="451"
+                width={2048}
+                height={1536}
               />
-            </figure>
-
-            <dl className="elev-case__meta" aria-label="Informações do projeto">
-              <div>
-                <dt>Papel</dt>
-                <dd>UX Designer - solo</dd>
-              </div>
-              <div>
-                <dt>Ferramentas</dt>
-                <dd>Figma · Claude · Magnific</dd>
-              </div>
-              <div>
-                <dt>Entregáveis</dt>
-                <dd>IA · Wireframes · DS · Copy</dd>
-              </div>
-            </dl>
-
-            <p className="elev-case__lead">
-              Projeto desenvolvido de ponta a ponta, passando por definição visual, criação de assets, tokens, componentes e construção do website final. A IA foi utilizada como ferramenta de apoio em diferentes etapas, acelerando exploração, produção visual e implementação.
-            </p>
-          </header>
-
-          <section className="elev-case__section" aria-labelledby="project-section-title">
-            <h2 id="project-section-title">O projeto</h2>
-            <p>
-              A ELEV precisava de uma presença digital capaz de comunicar seus serviços de forma clara, profissional e consistente. O projeto começou pela definição da linguagem visual e evoluiu até a construção de uma interface completa, responsiva e pronta para produção.
-            </p>
-          </section>
-
-          <ProjectLpFrame />
-
-          <section className="elev-case__section">
-            <p>
-              A inteligência artificial foi incorporada como uma camada do processo de criação. Ela apoiou desde exploração visual e geração de assets criados no <strong>Magnific</strong> até refinamentos de conteúdo, definição de padrões e aceleração de etapas de desenvolvimento.
-            </p>
-          </section>
-
-          <section className="elev-case__section" aria-labelledby="foundations-title">
-            <h2 id="foundations-title">Foundations</h2>
-            <figure className="elev-case__media elev-case__media--foundation">
-              <img
-                src="/assets/elev-visual-case/foundations-figma.png"
-                alt="Frame de foundations da Elev Visual com tokens de cor, componentes, setas e documentação"
-                width="624"
-                height="337"
+              <CaseMeta
+                items={[
+                  ["Papel", "UX Designer, projeto solo"],
+                  ["Entregas", "Arquitetura, wireframes, design system e copy"],
+                  ["Ferramentas", "Figma, Claude Code e Magnific"]
+                ]}
+                link={{ term: "No ar", href: "https://elevvisual.com.br/", label: "elevvisual.com.br" }}
               />
-            </figure>
-            <p>
-              Antes de expandir o website, organizei decisões recorrentes em foundations e componentes reutilizáveis. Isso permitiu manter consistência visual ao longo das páginas e tornou novas iterações mais rápidas.
-            </p>
-            <p>
-              O projeto não terminou no Figma. A interface foi implementada, usando o MCP do <strong>Figma</strong> e o <strong>Claude Code</strong>, ajustada para diferentes dispositivos e publicada em ambiente de produção, fechando o ciclo entre conceito, design e entrega.
-            </p>
-          </section>
+              <CaseSummary
+                items={[
+                  ["Problema", "A empresa oferece serviços bem diferentes e precisava explicá-los com clareza."],
+                  ["O que fiz", "Arquitetura, textos, design system e código, em um projeto solo."],
+                  ["Onde está", "O site está publicado."]
+                ]}
+              />
+            </CaseOpening>
 
-          <ElevScreensShowcase />
+            <section className="case-section" aria-labelledby="elev-offer">
+              <CaseHead id="elev-offer" label="Desafio" title="Três serviços, uma explicação simples">
+                <p>
+                  A Elev faz de identidade visual a fachada e site. O site precisava explicar essa oferta com clareza para quem chega sem conhecer a empresa.
+                </p>
+                <p>
+                  Organizei a oferta em três frentes: organização da marca, presença física e presença digital. Depois delas vêm o processo de trabalho, os depoimentos e as perguntas frequentes.
+                </p>
+              </CaseHead>
+              <CaseFigure
+                src="/assets/elev-visual-case/project-frame-figma.webp"
+                alt="Board com os assets da Elev conectados, ao lado da seção de serviços da landing page"
+                width={1322}
+                height={665}
+                caption="À esquerda, o board de assets. À direita, as três frentes já na página."
+              />
+            </section>
 
-          <section className="elev-case__section">
-            <p>
-              A ELEV foi um exercício de construção de ponta a ponta. O projeto me permitiu combinar direção visual, UI, estruturação de componentes, ferramentas de IA e desenvolvimento em um único workflow, buscando reduzir a distância entre uma ideia e um produto publicado.
-            </p>
-          </section>
+            <section className="case-section" aria-labelledby="elev-assets">
+              <CaseHead id="elev-assets" label="Assets" title="Onde a IA entrou">
+                <p>
+                  Usei o Magnific para explorar e gerar os assets visuais, e o Claude para refinar textos e acelerar o código. A direção visual, os padrões e a escolha do que entrou no site ficaram comigo.
+                </p>
+              </CaseHead>
+              <div className="case-pair">
+                <CaseFigure src="/assets/elev-visual-case/image-1.webp" alt="Rolo de adesivos com a marca Elev sobre fundo azul" width={1400} height={788} />
+                <CaseFigure src="/assets/elev-visual-case/image-2.webp" alt="Frente e verso da camisa polo com a marca Elev" width={1400} height={788} />
+              </div>
+            </section>
 
-          <footer className="elev-case__live">
-            <p>Projeto no ar</p>
-            <a href="https://elevvisual.com.br/">https://elevvisual.com.br/</a>
-          </footer>
+            <section className="case-section" aria-labelledby="foundations-title">
+              <CaseHead id="foundations-title" label="Design system" title="Tokens antes das páginas">
+                <p>
+                  Antes de desenhar o restante do site, defini cores, botões e cards como tokens e componentes. As seções seguintes partiram dessa base, sem redesenhar cada bloco.
+                </p>
+              </CaseHead>
+              <div className="case-pair">
+                <CaseFigure
+                  src="/assets/elev-visual-case/foundations-figma.png"
+                  alt="Documentação da Elev no Figma, com tokens de cor, botões e card de depoimento"
+                  width={624}
+                  height={337}
+                />
+                <div className="case-pair__copy">
+                  <p>
+                    A mesma base foi para o código. Com o MCP do Figma, o Claude Code leu os componentes direto do arquivo. Ajustei as telas para diferentes dispositivos e publiquei.
+                  </p>
+                </div>
+              </div>
+              <ElevScreensShowcase />
+            </section>
+
+            <section className="case-section" aria-labelledby="elev-learning">
+              <CaseHead id="elev-learning" label="Aprendizado" title="O que ficou do projeto">
+                <p>
+                  Juntei direção visual, componentes, IA e desenvolvimento em um único fluxo. Isso encurtou a distância entre a ideia e o site publicado.
+                </p>
+              </CaseHead>
+            </section>
+          </div>
+          <CaseFooter current="elev" />
         </article>
       </main>
     </Shell>
@@ -1429,13 +1375,12 @@ function NauraParallaxCard({ src, alt, direction = 1 }) {
     offset: ["start end", "end start"]
   });
   const y = useTransform(scrollYProgress, [0, 1], [12 * direction, -12 * direction]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.98, 1, 0.98]);
 
   return (
     <div ref={ref}>
       <motion.figure
         className="elev-case__media naura-case__media"
-        style={{ y: prefersReducedMotion ? 0 : y, scale: prefersReducedMotion ? 1 : scale }}
+        style={{ y: prefersReducedMotion ? 0 : y }}
       >
         <img src={src} alt={alt} width="1322" height="665" />
       </motion.figure>
@@ -1444,125 +1389,98 @@ function NauraParallaxCard({ src, alt, direction = 1 }) {
 }
 
 function NauraCoutoPage() {
-  const reveal = useRevealScope(caseRevealSelector);
+  const reveal = useRevealScope(fullCaseRevealSelector);
 
   return (
     <Shell pageClass="elev-case-page">
-      <main className="elev-case naura-case" aria-labelledby="naura-title">
-        <article className="elev-case__shell" ref={reveal}>
+      <main className="case-page" aria-labelledby="naura-title">
+        <ReadingProgress />
+        <article className="case-shell" ref={reveal}>
           <CaseHeader current="Naura Couto" />
-
-          <header className="elev-case__hero">
-            <h1 id="naura-title">NAURA COUTO</h1>
-            <figure className="elev-case__cover naura-case__cover">
-              <img
-                src="/assets/naura-couto-case/hero.png"
-                alt="Composição visual da Academia Naura Couto com páginas de venda, mockups mobile e assets de campanha"
-                width="1322"
-                height="902"
+          <div className="case-content">
+            <CaseOpening
+              id="naura-title"
+              title="Duas páginas de venda para quem ensina a cortar cabelo."
+              lead="A Academia Naura Couto vende cursos online para cabeleireiras. Cuidei da identidade, dos textos, das páginas e das peças de campanha, do Figma à publicação."
+            >
+              <CaseCover
+                src="/assets/naura-couto-case/page-mockups.webp"
+                alt="Telas mobile das páginas de venda da Academia Naura Couto, em lilás e verde"
+                width={1282}
+                height={962}
               />
-            </figure>
+              <CaseMeta
+                items={[
+                  ["Papel", "UI/UX Designer"],
+                  ["Atuação", "Estratégia, UX/UI, copy e desenvolvimento"],
+                  ["Ferramentas", "Figma, Claude Code, Magnific e Analytics"]
+                ]}
+              />
+              <CaseSummary
+                items={[
+                  ["Problema", "A presença digital era fragmentada entre anúncios, redes sociais e páginas."],
+                  ["O que fiz", "Identidade, copy, duas páginas de venda e a implementação delas."],
+                  ["Onde está", "As duas páginas estão no ar."]
+                ]}
+              />
+            </CaseOpening>
 
-            <dl className="elev-case__meta" aria-label="Informações do projeto">
-              <div>
-                <dt>Papel</dt>
-                <dd>UI/UX Designer</dd>
-              </div>
-              <div>
-                <dt>Ferramentas</dt>
-                <dd>Figma · Claude · Magnific · Analytics</dd>
-              </div>
-              <div>
-                <dt>Atuação</dt>
-                <dd>Estratégia · UX/UI · Copy · Desenvolvimento</dd>
-              </div>
-            </dl>
+            <section className="case-section" aria-labelledby="naura-challenge-title">
+              <CaseHead id="naura-challenge-title" label="Desafio" title="Anúncio e página na mesma língua">
+                <p>
+                  A Naura já tinha um serviço consolidado, mas a presença digital era fragmentada. Faltava ligar anúncios, redes sociais e páginas em um caminho só até a compra.
+                </p>
+                <p>
+                  Comecei por uma base comum: variações do logotipo, paleta em lilás e elementos gráficos usados tanto nas campanhas quanto nas páginas.
+                </p>
+              </CaseHead>
+              <NauraParallaxCard
+                src="/assets/naura-couto-case/strategy-overview.webp"
+                alt="Identidade visual da Academia Naura Couto: variações do logotipo e elementos gráficos em lilás"
+                direction={1}
+              />
+            </section>
 
-            <p className="elev-case__lead">
-              Da estratégia ao produto publicado: identidade, conteúdo, experiência, desenvolvimento e otimização orientada por dados.
-            </p>
-          </header>
+            <section className="case-section" aria-labelledby="naura-structure">
+              <CaseHead id="naura-structure" label="Estrutura" title="A página responde na ordem das dúvidas">
+                <p>
+                  Cada curso ganhou a própria página: Corte Chanel e Corte Feminino. As duas seguem a mesma lógica, com uma pergunta da cabeleireira por bloco.
+                </p>
+              </CaseHead>
+              <CaseNotes
+                ordered
+                items={[
+                  ["O que é?", "A promessa do curso logo na abertura."],
+                  ["É para mim?", "As dificuldades de quem corta sem um método."],
+                  ["Posso confiar?", "Depoimentos de alunas e a história da Naura."],
+                  ["O que recebo?", "Aulas, área de aprendizado e bônus."],
+                  ["E agora?", "A oferta e o botão de compra."]
+                ]}
+              />
+              <NauraParallaxCard
+                src="/assets/naura-couto-case/landing-wireframe.webp"
+                alt="Duas versões da página de venda da Academia Naura Couto lado a lado"
+                direction={-1}
+              />
+            </section>
 
-          <section className="elev-case__section naura-case__project" aria-labelledby="naura-project-title">
-            <h2 id="naura-project-title">O projeto</h2>
-            <p>
-              O projeto Naura Couto nasceu da necessidade de transformar uma presença digital fragmentada em uma experiência mais profissional, consistente e preparada para conversão.
-            </p>
-            <p>
-              Minha atuação foi de ponta a ponta: participei da definição visual, criação das páginas, produção de assets para campanhas, estruturação das mensagens, desenvolvimento das interfaces e acompanhamento dos resultados após a publicação.
-            </p>
-            <p>
-              Mais do que entregar um website, o objetivo foi construir uma base digital que conectasse marca, comunicação, tráfego e conversão.
-            </p>
-          </section>
-
-          <NauraParallaxCard
-            src="/assets/naura-couto-case/strategy-overview.png"
-            alt="Identidade visual da Academia Naura Couto: variações do logotipo e elementos gráficos em lilás"
-            direction={1}
-          />
-
-          <hr className="naura-case__divider" />
-
-          <section className="elev-case__section naura-case__challenge" aria-labelledby="naura-challenge-title">
-            <h2 id="naura-challenge-title">O desafio</h2>
-            <p>
-              A Naura já possuía um serviço consolidado, mas precisava comunicar melhor sua proposta de valor no ambiente digital e criar uma jornada mais consistente entre anúncios, conteúdos e páginas de conversão.
-            </p>
-            <p>
-              O desafio era construir uma presença capaz de:
-            </p>
-            <ul className="naura-case__list">
-              <li>Manter consistência entre anúncios, redes sociais e páginas;</li>
-              <li>Transformar tráfego pago em oportunidades reais;</li>
-              <li>Acompanhar métricas e comportamento dos usuários após o lançamento.</li>
-            </ul>
-          </section>
-
-          <NauraParallaxCard
-            src="/assets/naura-couto-case/landing-wireframe.png"
-            alt="Wireframe e landing page da Academia Naura Couto em um painel de interface"
-            direction={-1}
-          />
-
-          <section className="elev-case__section naura-case__publication" aria-label="Da página à publicação">
-            <p>
-              As páginas foram projetadas no Figma considerando hierarquia de informação, clareza da oferta, leitura rápida e direcionamento para conversão.
-            </p>
-            <p>
-              A estrutura buscava responder de forma progressiva às principais dúvidas do usuário:
-            </p>
-            <ul className="naura-case__questions" aria-label="Perguntas respondidas pela página">
-              <li>O que é?</li>
-              <li>Para quem é?</li>
-              <li>Por que devo confiar?</li>
-              <li>O que vou receber?</li>
-              <li>Qual é o próximo passo?</li>
-            </ul>
-            <p>
-              O projeto não terminou no Figma. A interface foi implementada, usando o MCP do <strong>Figma</strong> e o <strong>Claude Code</strong>, ajustada para diferentes dispositivos e publicada em ambiente de produção, fechando o ciclo entre conceito, design e entrega.
-            </p>
-
-            <ElevScreensShowcase
-              columns={nauraScreenColumns}
-              label="Telas mobile da Academia Naura Couto em movimento"
-            />
-
-            <p>
-              A Naura Couto foi um exercício de construção de ponta a ponta. O projeto me permitiu combinar direção visual, UI, estruturação de componentes, ferramentas de IA e desenvolvimento em um único workflow, buscando reduzir a distância entre uma ideia e um produto publicado.
-            </p>
-          </section>
-
-          <hr className="naura-case__divider" />
-
-          <footer className="elev-case__live naura-case__live">
-            <p>Projeto no ar</p>
-            {nauraLiveLinks.map((link) => (
-              <a href={link} key={link}>
-                {link}
-              </a>
-            ))}
-          </footer>
+            <section className="case-section" aria-labelledby="naura-live">
+              <CaseHead id="naura-live" label="Publicação" title="Do Figma ao ar, e depois do ar">
+                <p>
+                  Implementei as páginas com o MCP do Figma e o Claude Code, ajustei para cada tamanho de tela e publiquei. Depois do lançamento, acompanhei métricas e comportamento no Analytics para orientar os ajustes.
+                </p>
+                <ul className="case-links" aria-label="Páginas publicadas">
+                  <li><a href={nauraLiveLinks[0]} target="_blank" rel="noopener noreferrer">Ver Corte Chanel<Icon name="arrow-up-right" /></a></li>
+                  <li><a href={nauraLiveLinks[1]} target="_blank" rel="noopener noreferrer">Ver Corte Feminino<Icon name="arrow-up-right" /></a></li>
+                </ul>
+              </CaseHead>
+              <ElevScreensShowcase
+                columns={nauraScreenColumns}
+                label="Telas mobile da Academia Naura Couto em movimento"
+              />
+            </section>
+          </div>
+          <CaseFooter current="naura" />
         </article>
       </main>
     </Shell>
@@ -1594,6 +1512,7 @@ export default function App() {
     <>
       <PageCurtain />
       <CurrentPage />
+      <SiteNav />
     </>
   );
 }

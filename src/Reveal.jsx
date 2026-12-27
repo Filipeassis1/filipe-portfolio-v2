@@ -3,9 +3,11 @@ import { animate, inView, motion, useReducedMotion } from "framer-motion";
 import { curtainDelay } from "./PageCurtain.jsx";
 
 const STEP = 0.07;
-const DURATION = 0.7;
+const DURATION = 0.8;
 const EASE = [0.16, 1, 0.3, 1];
-const OFFSET = 16;
+const OFFSET = 24;
+// Media settles into place, like a layer dropped on the canvas.
+const SETTLE = 0.985;
 // Items that enter view together right after a group mounts cascade in tree order;
 // items scrolled into view later animate immediately.
 const BURST_WINDOW_MS = 400;
@@ -61,7 +63,7 @@ export function useRevealScope(selector) {
     const items = [...ref.current.querySelectorAll(selector)];
     items.forEach((el) => {
       el.style.opacity = "0";
-      el.style.transform = `translateY(${OFFSET}px)`;
+      el.style.transform = `translateY(${OFFSET}px) scale(${SETTLE})`;
     });
     const stops = items.map((el) => {
       const stop = inView(
@@ -71,7 +73,7 @@ export function useRevealScope(selector) {
           const inBurst = performance.now() - mountedAt < BURST_WINDOW_MS;
           animate(
             el,
-            { opacity: [0, 1], y: [OFFSET, 0] },
+            { opacity: [0, 1], y: [OFFSET, 0], scale: [SETTLE, 1] },
             { duration: DURATION, ease: EASE, delay: curtainDelay() + (inBurst ? burst++ * STEP : 0) }
           );
         },
