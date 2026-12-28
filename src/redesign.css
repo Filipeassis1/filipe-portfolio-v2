@@ -38,7 +38,7 @@
 .phrase.is-active { opacity: 1; filter: none; transform: none; transition: opacity 420ms var(--ease-out-strong) 140ms, filter 420ms var(--ease-out-strong) 140ms, transform 560ms var(--ease-out-strong) 140ms; }
 .phrase.is-leaving { transform: translateY(-.45em); transition: opacity 220ms ease-out, filter 220ms ease-out, transform 260ms ease-out; }
 /* Line icons get a heavier stroke to match the semibold title. */
-.hero-chip--mark :is(.mark-code, .mark-search, .mark-flag) { stroke: currentColor; stroke-width: 9px; stroke-linejoin: round; }
+.hero-chip--mark :is(.mark-code, .mark-search) { stroke: currentColor; stroke-width: 9px; stroke-linejoin: round; }
 /* Each mark plays its own gesture, only while its phrase is on screen. */
 .hero-chip--mark svg, .hero-chip--mark path { transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
@@ -47,13 +47,11 @@
   .is-active .mark-code path:nth-child(1) { --open: -26px; animation: mark-open 1.4s ease-in-out 500ms infinite; }
   .is-active .mark-code path:nth-child(2) { --open: 26px; animation: mark-open 1.4s ease-in-out 500ms infinite; }
   .is-active .mark-search { animation: mark-search 2s ease-in-out 500ms infinite; }
-  .is-active .mark-flag { transform-origin: 16% 100%; animation: mark-flag 1.5s ease-in-out 500ms infinite; }
 }
 @keyframes mark-turn { 0%, 15% { transform: rotate(0); } 75%, 100% { transform: rotate(90deg); } }
 @keyframes mark-split { 0%, 10%, 80%, 100% { transform: none; } 45% { transform: translate(calc(var(--dx) * 2.4px), calc(var(--dy) * 2.4px)); } }
 @keyframes mark-open { 0%, 100% { transform: none; } 50% { transform: translateX(var(--open)); } }
 @keyframes mark-search { 0%, 100% { transform: none; } 25% { transform: translate(6%, -7%) rotate(8deg); } 50% { transform: translate(0, 5%); } 75% { transform: translate(-6%, -3%) rotate(-8deg); } }
-@keyframes mark-flag { 0%, 100% { transform: none; } 35% { transform: skewY(-7deg) rotate(-4deg); } 70% { transform: skewY(5deg) rotate(3deg); } }
 .home-hero__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px 48px; margin-top: clamp(28px, 3.4vw, 48px); }
 .home-hero__facts { display: flex; flex-wrap: wrap; gap: 20px 64px; }
 .home-hero__facts dt { font-size: var(--type-small); font-weight: 600; line-height: 1.5; color: var(--ink-strong); }

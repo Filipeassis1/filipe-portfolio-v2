@@ -137,4 +137,4 @@ Substitui a coluna de 720px de Naura e Elev descrita acima.
 - O botão principal do site é "Entrar em contato" (hero, menu e fim dos cases) e leva a `/#contato`. "Copiar e-mail" fica só dentro da seção de contato.
 - `ContactSection` fecha a home e substitui o rodapé. O formulário abre o app de e-mail com a mensagem pronta, porque o site não tem backend. Envio direto depende de um serviço de e-mail.
 - Contato: título no tamanho padrão de seção, "Copiar e-mail" como link branco e feixes de luz (azul e dourado) em movimento lento.
-- Hero: o complemento do título alterna a cada 3,6s entre "do requisito ao design system", "do requisito ao código", "da pesquisa ao protótipo" e "da pesquisa à entrega", cada um com ícone animado (`RotatingPhrase.jsx`). Pausa com o mouse em cima e fica parado com movimento reduzido.
+- Hero: o complemento do título alterna a cada 3,6s entre "do requisito ao design system", "do requisito ao código" e "da pesquisa à entrega", cada um com ícone animado (`RotatingPhrase.jsx`). Pausa com o mouse em cima e fica parado com movimento reduzido.

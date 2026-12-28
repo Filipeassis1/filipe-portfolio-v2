@@ -31,8 +31,7 @@ function CodeMark() {
 const phrases = [
   { before: "do requisito ao", mark: <SystemMark />, word: "design", after: "system." },
   { before: "do requisito ao", mark: <CodeMark />, word: "código." },
-  { before: "da", mark: <Icon name="magnifying-glass" className="mark-search" />, word: "pesquisa", after: "ao protótipo." },
-  { before: "da pesquisa à", mark: <Icon name="flag" className="mark-flag" />, word: "entrega." }
+  { before: "da", mark: <Icon name="magnifying-glass" className="mark-search" />, word: "pesquisa", after: "à entrega." }
 ];
 
 export default function RotatingPhrase() {
