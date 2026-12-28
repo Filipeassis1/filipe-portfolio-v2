@@ -9,9 +9,10 @@ import PlaygroundMarquee from "./PlaygroundMarquee.jsx";
 import PageCurtain from "./PageCurtain.jsx";
 import LanaV2Page from "./LanaV2Page.jsx";
 import HubtimeV2Page from "./HubtimeV2Page.jsx";
-import { RevealItem, useRevealScope } from "./Reveal.jsx";
+import { useRevealScope } from "./Reveal.jsx";
 import FeaturedProject from "./FeaturedProject.jsx";
 import AboutPanel from "./AboutPanel.jsx";
+import ContactSection from "./ContactSection.jsx";
 import { CaseCover, CaseFigure, CaseHead, CaseMeta, CaseNotes, CaseOpening, CaseSummary } from "./CaseLayout.jsx";
 import CaseFooter from "./CaseFooter.jsx";
 import ReadingProgress from "./ReadingProgress.jsx";
@@ -89,11 +90,29 @@ function Shell({ pageClass, children }) {
     document.body.className = pageClass;
   }, [pageClass]);
 
-  // The page renders after load, so the browser cannot reach a linked case section by itself.
+  // The page renders after load, so the browser cannot reach a linked section by itself.
   useEffect(() => {
     const id = window.location.hash.slice(1);
     const target = id && document.getElementById(id);
-    if (target && target.closest(".case-content")) target.closest("section").scrollIntoView({ behavior: "instant" });
+    if (!target || !target.closest(".case-content, .home-page")) return undefined;
+    const align = () => target.closest("section").scrollIntoView({ behavior: "instant" });
+    align();
+
+    // Late fonts change the page height above the section: align again, unless the visitor already moved.
+    const inputs = ["wheel", "touchstart", "keydown", "pointerdown"];
+    let moved = false;
+    const onInput = () => { moved = true; };
+    inputs.forEach((type) => window.addEventListener(type, onInput, { passive: true }));
+    const settle = () => { if (!moved) align(); };
+    document.fonts.ready.then(settle);
+    document.fonts.addEventListener("loadingdone", settle);
+    const stop = () => {
+      moved = true;
+      document.fonts.removeEventListener("loadingdone", settle);
+      inputs.forEach((type) => window.removeEventListener(type, onInput));
+    };
+    const timer = setTimeout(stop, 4000);
+    return () => { clearTimeout(timer); stop(); };
   }, []);
 
   return children;
@@ -102,15 +121,6 @@ function Shell({ pageClass, children }) {
 
 const featuredProjects = [
   {
-    title: "Lana Automotiva",
-    description:
-      "34% das sessões já vinham da busca, sem nenhum trabalho de SEO. Usei esse dado para redesenhar o site como canal de aquisição local.",
-    tags: ["Pesquisa", "UX/UI", "Design System", "SEO"],
-    href: "/projects/lana.html",
-    cover: "/assets/lana-v2/cover-process.webp",
-    coverAlt: "Redesign da Lana Automotiva, com a página inicial em um monitor sobre fundo azul"
-  },
-  {
     title: "HubTime",
     description:
       "Sistema que acompanha ordens de serviço de relógios. Regras, prazos e perfis de acesso viraram telas e um design system no Storybook.",
@@ -118,6 +128,15 @@ const featuredProjects = [
     href: "/projects/hubtime.html",
     cover: "/assets/hubtime-v2/hero-overview.webp",
     coverAlt: "Dashboard operacional do HubTime sobre uma composição azul com a marca do produto"
+  },
+  {
+    title: "Lana Automotiva",
+    description:
+      "34% das sessões já vinham da busca, sem nenhum trabalho de SEO. Usei esse dado para redesenhar o site como canal de aquisição local.",
+    tags: ["Pesquisa", "UX/UI", "Design System", "SEO"],
+    href: "/projects/lana.html",
+    cover: "/assets/lana-v2/cover-process.webp",
+    coverAlt: "Redesign da Lana Automotiva, com a página inicial em um monitor sobre fundo azul"
   }
 ];
 
@@ -142,11 +161,6 @@ const otherProjects = [
     height: 1536,
     coverAlt: "Site da Elev Visual apresentado em mockup"
   }
-];
-
-const homeTabs = [
-  { id: "projetos", label: "Projetos" },
-  { id: "sobre", label: "Sobre" }
 ];
 
 
@@ -195,99 +209,21 @@ function ProjectsPanel() {
 }
 
 function HomePage() {
-  const [activeTab, setActiveTab] = useState(() => (window.location.hash === "#sobre" ? "sobre" : "projetos"));
-  const [keyboardNav, setKeyboardNav] = useState(false);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    // replaceState does not fire hashchange, so this only reacts to links that change the hash.
-    const onHashChange = () => {
-      setKeyboardNav(false);
-      setActiveTab(window.location.hash === "#sobre" ? "sobre" : "projetos");
-    };
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
-  }, []);
-
-  function selectTab(id, fromKeyboard = false) {
-    setKeyboardNav(fromKeyboard);
-    setActiveTab(id);
-    const hash = id === "sobre" ? "#sobre" : "";
-    window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${hash}`);
-  }
-
-  function handleTabKeyDown(event) {
-    const index = homeTabs.findIndex((tab) => tab.id === activeTab);
-    const targets = {
-      ArrowRight: (index + 1) % homeTabs.length,
-      ArrowLeft: (index - 1 + homeTabs.length) % homeTabs.length,
-      Home: 0,
-      End: homeTabs.length - 1
-    };
-    if (!(event.key in targets)) return;
-    event.preventDefault();
-    const next = homeTabs[targets[event.key]].id;
-    selectTab(next, true);
-    document.getElementById(`tab-${next}`)?.focus();
-  }
-
   return (
     <Shell pageClass="simple-home-page">
       <main className="simple-home home-page" aria-labelledby="home-title">
         <div className="simple-home__shell home-column">
           <HomeHero />
 
-          <div className="home-tabs" role="tablist" aria-label="Seções do portfólio">
-            {homeTabs.map((tab) => {
-              const selected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  id={`tab-${tab.id}`}
-                  aria-selected={selected}
-                  aria-controls={`panel-${tab.id}`}
-                  tabIndex={selected ? 0 : -1}
-                  className={`home-tabs__tab${selected ? " is-active" : ""}`}
-                  onClick={() => selectTab(tab.id)}
-                  onKeyDown={handleTabKeyDown}
-                >
-                  {tab.label}
-                  {selected && (
-                    <motion.span
-                      layoutId="home-tab-underline"
-                      className="home-tabs__underline"
-                      aria-hidden="true"
-                      transition={keyboardNav || reducedMotion ? { duration: 0 } : { duration: 0.25, ease: [0.77, 0, 0.175, 1] }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Only the panel remounts on tab change; the header and intro stay mounted. */}
-          <section
-            key={activeTab}
-            id={`panel-${activeTab}`}
-            className={`home-panel home-panel--${activeTab}`}
-            role="tabpanel"
-            aria-labelledby={`tab-${activeTab}`}
-          >
-            {activeTab === "projetos" ? <ProjectsPanel /> : <AboutPanel />}
+          <section id="projetos" className="home-panel" aria-label="Projetos">
+            <ProjectsPanel />
           </section>
 
-          <RevealItem as="footer" className="home-footer">
-            <p>Belo Horizonte, MG</p>
-            <nav aria-label="Redes sociais">
-              <a href="https://www.linkedin.com/in/filipe-assis-2040741a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <span aria-hidden="true">/</span>
-              <a href="https://www.instagram.com/filipeassis1_/" target="_blank" rel="noopener noreferrer">Instagram</a>
-              <span aria-hidden="true">/</span>
-              <a href="https://x.com/0x1flp" target="_blank" rel="noopener noreferrer">X</a>
-            </nav>
-          </RevealItem>
+          <section id="sobre" className="home-panel" aria-labelledby="home-about-title">
+            <AboutPanel />
+          </section>
+
+          <ContactSection />
         </div>
       </main>
     </Shell>

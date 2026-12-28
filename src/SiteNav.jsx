@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import CopyEmailButton from "./CopyEmailButton.jsx";
+import ContactButton from "./ContactButton.jsx";
 
 const SHOW_AFTER = 420;
 
@@ -9,6 +9,8 @@ export default function SiteNav() {
 
   useEffect(() => {
     let last = window.scrollY;
+    // Opening a link such as /#sobre lands below the hero before this listener exists.
+    setVisible(last > SHOW_AFTER);
     const onScroll = () => {
       const y = window.scrollY;
       if (Math.abs(y - last) < 6 && y > SHOW_AFTER) return;
@@ -20,15 +22,11 @@ export default function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  function backToTabs() {
-    document.querySelector(".home-tabs")?.scrollIntoView({ block: "center" });
-  }
-
   return (
     <nav className={`site-nav${visible ? " is-visible" : ""}`} aria-label="Navegação principal" inert={!visible}>
-      <a className="site-nav__link" href="/#projetos" onClick={backToTabs}>Projetos</a>
-      <a className="site-nav__link" href="/#sobre" onClick={backToTabs}>Sobre</a>
-      <CopyEmailButton />
+      <a className="site-nav__link" href="/#projetos">Projetos</a>
+      <a className="site-nav__link" href="/#sobre">Sobre</a>
+      <ContactButton />
     </nav>
   );
 }

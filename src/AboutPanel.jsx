@@ -78,6 +78,7 @@ function Logo({ icon, iconClass = "" }) {
 export default function AboutPanel() {
   return (
     <div className="about-panel">
+      <h2 id="home-about-title" className="home-panel__heading about-panel__title">Sobre</h2>
       <div className="about-panel__intro">
         <p className="about-panel__statement">{intro[0]}</p>
         <div>

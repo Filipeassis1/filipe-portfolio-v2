@@ -240,3 +240,60 @@ body .case-page .case-shell { display: flex; flex-direction: column; gap: clamp(
 /* Long section titles share their words between lines; linked sections stop below the floating menu. */
 .case-page .case-head h2 { text-wrap: balance; letter-spacing: -.015em; }
 .case-page .case-content > section { scroll-margin-top: 96px; }
+
+/* ---------- Contact: closing card of the home. The light beams and dot grain are CSS only ---------- */
+.contact-button { text-decoration: none; white-space: nowrap; }
+.site-nav .contact-button { border-radius: 10px; }
+.contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: min(600px, calc(100svh - 112px));
+  margin-top: var(--section-space);
+  scroll-margin-top: 88px;
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: clamp(20px, 2.4vw, 32px);
+  background: radial-gradient(90% 120% at 78% 0%, #2f56a8 0%, #1a3270 42%, #0a1330 78%, #070c1f 100%);
+  color: #fff;
+}
+.contact::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(rgba(5, 10, 28, .5) 1px, transparent 1.4px) 0 0 / 4px 4px; }
+/* Keeps the text readable where the beam crosses the card. */
+.contact::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(56% 70% at 50% 48%, rgba(7, 14, 38, .82) 40%, transparent 100%), linear-gradient(transparent 70%, rgba(7, 12, 31, .85)); }
+/* Beams move by transform and opacity only, at different paces, so the gold edge never repeats exactly. */
+.contact__beam { position: absolute; inset: -20% -30%; z-index: -2; background: linear-gradient(118deg, transparent 22%, rgba(110, 155, 240, .28) 30%, transparent 37%, transparent 56%, rgba(120, 170, 255, .5) 65%, rgba(226, 238, 255, .85) 69%, transparent 77%); animation: beam-drift 11s ease-in-out infinite alternate; }
+.contact__beam--gold { background: linear-gradient(118deg, transparent 67%, rgba(255, 190, 110, .8) 73%, rgba(255, 150, 80, .4) 77%, transparent 83%); animation: beam-gold 7s ease-in-out infinite alternate; }
+@keyframes beam-drift { from { transform: translateX(-5%); } to { transform: translateX(4%); } }
+@keyframes beam-gold { from { transform: translateX(-6%) rotate(-2deg); opacity: .55; } to { transform: translateX(5%) rotate(3deg); opacity: 1; } }
+.contact__main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: clamp(32px, 5vw, 64px) 0; text-align: center; }
+.contact p { margin: 0; font-size: var(--type-small); line-height: 1.5; color: rgba(255, 255, 255, .82); }
+.contact .contact__chip { padding: 6px 16px; border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff; }
+.contact h2 { max-width: 26ch; margin: 0; font-family: Archivo, Inter, sans-serif; font-size: var(--type-h2); font-weight: 600; line-height: 1.12; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.contact__form { display: flex; flex-direction: column; gap: 12px; width: min(100%, 520px); margin-top: 8px; }
+.contact__field { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 6px 6px 18px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 16px; background: rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: border-color 180ms var(--ease-out-strong), background-color 180ms var(--ease-out-strong); }
+.contact__field:focus-within { border-color: #fff; background: rgba(255, 255, 255, .16); box-shadow: 0 0 0 1px #fff; }
+.contact__field > .icon { flex: none; }
+.contact__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.contact__field input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; outline: 0; background: none; font: 400 16px/1.4 Inter, sans-serif; color: #fff; }
+.contact__field input::placeholder { color: rgba(255, 255, 255, .75); opacity: 1; }
+.contact__field input:-webkit-autofill { -webkit-text-fill-color: #fff; transition: background-color 99999s; }
+.contact__submit { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 11px; background: #fff; font: 600 var(--type-small)/20px Inter, sans-serif; color: var(--ink-strong); cursor: pointer; transition: background-color 180ms var(--ease-out-strong), transform 140ms var(--ease-out-strong); }
+.contact__submit:active { transform: scale(.97); }
+.contact__alternative { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; }
+.contact .copy-email { padding: 0 4px; border: 0; border-radius: 6px; background: none; color: #fff; text-underline-offset: 4px; }
+.contact .copy-email__labels { text-align: right; }
+.contact__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.contact__footer nav { display: flex; gap: 8px; }
+.contact__footer a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: rgba(7, 14, 38, .5); color: #fff; transition: background-color 180ms var(--ease-out-strong); }
+.contact :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .contact__submit:hover { background: #dbe4f7; }
+  .contact .copy-email:hover { background: none; text-decoration: underline; }
+  .contact__footer a:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact__beam { animation: none; }
+  .contact__field, .contact__submit, .contact__footer a { transition: none; }
+  .contact__submit:active { transform: none; }
+}

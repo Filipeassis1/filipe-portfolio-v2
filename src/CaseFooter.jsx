@@ -1,4 +1,4 @@
-import CopyEmailButton from "./CopyEmailButton.jsx";
+import ContactButton from "./ContactButton.jsx";
 import SelectionFrame from "./SelectionFrame.jsx";
 import Icon from "./Icon.jsx";
 import { CaseLabel, coverProps } from "./CaseLayout.jsx";
@@ -25,7 +25,7 @@ export default function CaseFooter({ current }) {
       <div className="case-contact">
         <p>Tem um produto com regras difíceis de explicar? Vamos conversar.</p>
         <div className="case-contact__actions">
-          <CopyEmailButton />
+          <ContactButton />
           <a className="home-button home-button--ghost" href="https://www.linkedin.com/in/filipe-assis-2040741a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>

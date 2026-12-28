@@ -22,22 +22,22 @@ Objetivo: destacar Lana e HubTime, criar a seção Sobre, padronizar a escala vi
 Nenhum texto HTML visível abaixo de 13px. Nenhum texto `#777`, `#8590a2`, `#a3a3a3` ou `#737373` nas páginas ativas.
 
 ## 2. Home
-Largura de 1200px, igual aos cases. Ordem: hero, abas, painel, rodapé.
+Largura de 1200px, igual aos cases. Ordem: hero, Projetos, Sobre, Contato.
 - Hero: título de até 46px, preto na ideia principal e cinza no complemento, com o avatar e o símbolo azul de componente dentro da frase. Sem telas de projeto no título.
 - Outros projetos usam capa, em duas colunas.
 - Sobre: título à esquerda (5/12) e conteúdo à direita (7/12).
 - Frase: "UX/UI Designer de produtos B2B e SaaS. Do requisito ao design system, com um pé no código." (16px)
 - Botões: "Currículo" (`/filipe-assis-curriculo.pdf`, nova aba; o arquivo é fornecido à parte) e "Copiar e-mail" / "E-mail copiado!". Se o clipboard falhar, abrir `mailto:`.
 - Local: "Belo Horizonte, MG". Redes: LinkedIn, Instagram, X.
-- Duas abas: Projetos e Sobre. Setas esquerda/direita, Home e End, com tabindex correto. `#sobre` abre em Sobre; trocar de aba usa `history.replaceState`.
+- Sem abas (28/12/2026): Projetos e Sobre ficam na mesma página, e o menu flutuante leva a `#projetos` e `#sobre`.
 
-### Aba Projetos
+### Seção Projetos
 "Projetos principais" (h2, 14px): duas capas empilhadas, a capa inteira é link.
 - Lana Automotiva, `/assets/lana-v2/cover-process.png` (1200x440): "34% das sessões já vinham da busca, sem nenhum trabalho de SEO. Usei esse dado para redesenhar o site como canal de aquisição local." Tags: Pesquisa · UX/UI · Design System · SEO
 - HubTime, `/assets/hubtime-v2/hero-overview.png` (1216x440): "Sistema de gestão para o setor de relógios. Dos requisitos com o PM ao design system documentado no Storybook." Tags: Fluxos · UX/UI · Design System
 "Outros projetos" (h2): Naura Couto e Elev Visual com o ContentCard. Depois, a marquee sem `lana-404` e sem `hubtime-order`. Recalcular `--marquee-cycle`, a constante 2244 do JS, o deslocamento de 1134px e a duração, mantendo a velocidade atual (cerca de 36px/s). A palavra "Playground" some da interface.
 
-### Aba Sobre
+### Seção Sobre
 Texto (16px/1.6):
 1. "Sou UX/UI Designer em Belo Horizonte. Transformo regras de negócio em fluxos, protótipos e interfaces, trabalhando junto com produto e engenharia."
 2. "Comecei perto do código, criando sites e landing pages. Por isso desenho pensando em como a tela será construída, com tokens, componentes e documentação."
@@ -64,8 +64,7 @@ Habilidades (h2), lista de definição:
 | Onde | Comportamento |
 |---|---|
 | Capas principais | `SelectionFrame`: opacity 0→1 e scale 1.015→1, 200ms, ease-out-strong; saída 140ms. Contorno 1.5px azul, 4 alças brancas de 7px, etiqueta azul embaixo com "L × A" medidos por ResizeObserver. A imagem escala até 1.02 dentro da máscara, 400ms. A moldura fica fora da máscara. |
-| Aba ativa | Sublinhado que desliza entre as abas (`layoutId`, 250ms, ease-in-out-strong). Pelo teclado, troca instantânea |
-| Troca de painel | Só a entrada: opacity e 8px, 220ms. Não esperar a saída |
+| Projetos e Sobre | Só a entrada: opacity e 8px, 220ms |
 | ContentCard | O fundo do hover vira `::before` com inset lateral de -16px e opacity. Remover a animação de padding, que causa reflow. No mobile, sem inset negativo |
 | Botões | `:active` scale .97, 140ms. O ícone anda 2px no hover |
 | Copiar e-mail | Troca de texto com opacity e blur(2px), 180ms, sem mudar a largura do botão |
@@ -81,7 +80,7 @@ Descartado: contadores nos números (atrapalham a leitura), cursor customizado, 
 - Elev e Naura: coluna única de 720px, porque a capa da Naura tem só 661px de largura e ficaria borrada em 1200px.
 - H1 de Elev e Naura em caixa normal: "Elev Visual", "Naura Couto".
 - Comparador da Lana: etiquetas "V1" e "Redesign" nos lados corretos, conferidas na imagem.
-- `CaseFooter` nas quatro páginas: "Próximo projeto" com link grande e o botão de copiar e-mail. Ordem: Lana, HubTime, Naura, Elev, Lana.
+- `CaseFooter` nas quatro páginas: "Próximo projeto" com link grande e o botão de copiar e-mail. Ordem: HubTime, Lana, Naura, Elev, HubTime.
 - Links externos com `target="_blank"` e `rel="noopener noreferrer"`.
 
 Textos seguros para corrigir:
@@ -132,3 +131,10 @@ Substitui a coluna de 720px de Naura e Elev descrita acima.
 - Ícones: só Phosphor regular, via `Icon.jsx`, a mesma família do HubTime. Sem caracteres como seta nem SVG avulso.
 - Habilidades (`SkillsList.jsx`): conceitos abrem um popup com o projeto; marcas mostram o logo ao lado do nome. Só vira link o que aparece no case de destino.
 - Hierarquia: seção até 40px, título de projeto 22px. Espaço entre seções de 112 a 160px, 88px no celular.
+
+## Atualização de 28/12/2026: contato
+
+- O botão principal do site é "Entrar em contato" (hero, menu e fim dos cases) e leva a `/#contato`. "Copiar e-mail" fica só dentro da seção de contato.
+- `ContactSection` fecha a home e substitui o rodapé. O formulário abre o app de e-mail com a mensagem pronta, porque o site não tem backend. Envio direto depende de um serviço de e-mail.
+- Contato: título no tamanho padrão de seção, "Copiar e-mail" como link branco e feixes de luz (azul e dourado) em movimento lento.
+- Hero: o complemento do título alterna a cada 3,6s entre "do requisito ao design system", "do requisito ao código", "da pesquisa ao protótipo" e "da pesquisa à entrega", cada um com ícone animado (`RotatingPhrase.jsx`). Pausa com o mouse em cima e fica parado com movimento reduzido.
